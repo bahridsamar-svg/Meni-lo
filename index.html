@@ -1,106 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EventHub</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кондитерская Мастерская</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind uchun maxsus ranglar va shriftlarni sozlash
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#ffca0a', // Sariq tugmalar
+                        'dark-bg': '#0f172a', // To'q fon
+                        'text-dark': '#0f172a', // To'q matn
+                        'card-bg': '#ffffff', // Karta foni
+                    },
+                    fontFamily: {
+                        'sans': ['Graphik', 'sans-serif'], // Asosiy shrift (masalan)
+                    },
+                    backgroundImage: {
+                        // Agar fon rasmlari bo'lsa, ularni bu yerga qo'shishingiz mumkin
+                        // 'bg-hero': "url('path/to/hero-bg.png')",
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Asosiy fon rasmlari va bezaklari uchun maxsus CSS (agar kerak bo'lsa) */
+        .page-wrapper {
+            background-color: #0f172a; /* Asosiy fon */
+            position: relative;
+        }
+        /* Fon tasvirini qo'shish uchun class */
+        .bg-decorative {
+            background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg%20width%3D%22100%25%22%20height%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3C!--Insert your background pattern here--%3E%3C%2Fsvg%3E'); /* Placeholder */
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
 </head>
-<body class="bg-gray-100 text-gray-900 transition-colors duration-300" id="body">
+<body class="page-wrapper font-sans antialiased text-dark-bg">
 
-  <!-- Navbar -->
-  <header class="bg-white shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <h1 class="text-2xl font-bold text-indigo-600">EventHub</h1>
-      <div class="flex items-center gap-3">
-        <button id="darkBtn" class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition">
-          Dark Mode
-        </button>
-      </div>
-    </div>
-  </header>
+    <header class="bg-dark-bg text-white py-6 bg-decorative">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="logo text-3xl font-extrabold text-primary">Мастерская</div>
+            <nav class="flex space-x-10 text-sm">
+                <a href="#" class="hover:text-primary transition">Главная</a>
+                <a href="#" class="hover:text-primary transition">В наличии</a>
+                <a href="#" class="hover:text-primary transition">О нас</a>
+                <a href="#" class="hover:text-primary transition">Контакты</a>
+                <a href="#" class="hover:text-primary transition">Корзина (0)</a>
+            </nav>
+        </div>
+    </header>
 
-  <!-- Hero -->
-  <section class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-20">
-    <div class="max-w-7xl mx-auto px-6 text-center">
-      <h2 class="text-4xl md:text-5xl font-bold mb-4">Find Your Next Event</h2>
-      <p class="text-lg md:text-xl mb-6">Workshops, hackathons, music nights and more — all in one place.</p>
-      <a href="#events" class="bg-white text-indigo-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition">
-        Explore Events
-      </a>
-    </div>
-  </section>
+    <section class="bg-dark-bg text-white py-20 bg-decorative">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-10">
+                <h1 class="text-5xl font-extrabold leading-tight mb-6">Готовим с любовью и доставим за 1 час!</h1>
+                <p class="text-xl text-gray-300 mb-10 max-w-lg">Кондитерская мастерская. Торты, капкейки, макарунс на любой вкус.</p>
+                <button class="bg-primary text-dark-bg px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">Перейти в каталог</button>
+            </div>
+            <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center items-center">
+                <div class="relative w-80 h-80 rounded-full bg-white flex items-center justify-center p-4">
+                    <img src="./src/img/bg (2).png" alt="Кексы" class="max-w-full">
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Filters -->
-  <section class="max-w-7xl mx-auto px-6 py-10" id="events">
-    <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search events..."
-        class="w-full md:w-1/2 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-      />
+    <section class="bg-white py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-extrabold text-dark-bg mb-12">Для любых событий и дорогих вам людей</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                <div class="bg-card-bg p-6 rounded-3xl shadow-lg flex flex-col items-center hover:shadow-xl transition">
+                    <img src="./src/img/img (4).png" alt="" class="mb-4">
+                    <h3 class="text-lg font-bold mb-1">Сливочный с ягодкой</h3>
+                    <p class="text-sm text-gray-600 mb-1">Воздушный крем с вишней</p>
+                    <p class="text-sm text-gray-600 mb-4">130 руб/шт</p>
+                    <button class="bg-primary text-dark-bg px-5 py-2 rounded-full font-bold text-sm hover:scale-105 transition-transform">В корзину</button>
+                </div>
+                <div class="bg-card-bg p-6 rounded-3xl shadow-lg flex flex-col items-center hover:shadow-xl transition">
+                    <img src="./src/img/img (5).png" alt="Кекс" class="mb-4">
+                    <h3 class="text-lg font-bold mb-1">Шоколадный взрыв</h3>
+                    <p class="text-sm text-gray-600 mb-1">Насыщенный шоколад</p>
+                    <p class="text-sm text-gray-600 mb-4">150 руб/шт</p>
+                    <button class="bg-primary text-dark-bg px-5 py-2 rounded-full font-bold text-sm hover:scale-105 transition-transform">В корзину</button>
+                </div>
+                </div>
+        </div>
+    </section>
 
-      <select id="categoryFilter" class="w-full md:w-64 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        <option value="All">All Categories</option>
-        <option value="Tech">Tech</option>
-        <option value="Music">Music</option>
-        <option value="Business">Business</option>
-        <option value="Education">Education</option>
-      </select>
-    </div>
+    <section class="bg-dark-bg text-white py-24 bg-decorative">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 flex justify-center mb-10 md:mb-0">
+                <img src="./src/img/img (6).png" alt="Телефон" class="w-60">
+            </div>
+            <div class="md:w-1/2 text-left md:pl-10">
+                <h2 class="text-4xl font-extrabold leading-tight mb-8">Приготовим заказ любой сложности по фото или эскизу</h2>
+                <button class="bg-primary text-dark-bg px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">Сделать заказ</button>
+            </div>
+        </div>
+    </section>
 
-    <!-- Event cards -->
-    <div id="eventList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
-  </section>
+    <section class="bg-white py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-left md:pr-10 mb-10 md:mb-0">
+                <h2 class="text-4xl font-extrabold text-dark-bg leading-tight mb-8">Лично приготовлю и красиво упакую для вашего события</h2>
+                <button class="bg-primary text-dark-bg px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">Сделать заказ</button>
+            </div>
+            <div class="md:w-1/2 flex justify-center relative">
+                <div class="relative w-96 h-96 rounded-full bg-primary flex items-center justify-center p-4">
+                    <img src="./src/img/img (7).png" alt="Ayol" class="rounded-full max-w-full">
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Joined message -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-5 py-3 rounded-lg shadow-lg hidden">
-    You joined the event!
-  </div>
+    <section class="bg-dark-bg text-white py-24 bg-decorative">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-extrabold mb-12">Почитайте отзывы довольных клиентов</h2>
+            <div class="max-w-4xl mx-auto bg-card-bg text-dark-bg p-10 rounded-3xl shadow-xl flex items-center space-x-10 text-left">
+                <img src="./src/img/img (8).png" alt="Клиент" class="w-24 h-24 rounded-full">
+                <div>
+                    <p class="text-gray-700 mb-4">"Это было просто невероятно вкусно! Заказывали торт на день рождения, все были в восторге! Спасибо!"</p>
+                    <p class="font-bold text-primary">Мария Иванова</p>
+                    <p class="text-sm text-gray-600">Директор, компания "Арт-Лаб"</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    const events = [
-      {
-        title: "Frontend Bootcamp",
-        category: "Tech",
-        date: "May 12, 2026",
-        location: "Tashkent IT Park",
-        image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Startup Networking Night",
-        category: "Business",
-        date: "May 18, 2026",
-        location: "Hilton Tashkent",
-        image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Live Music Festival",
-        category: "Music",
-        date: "June 01, 2026",
-        location: "Amirsoy Resort",
-        image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "English Speaking Club",
-        category: "Education",
-        date: "May 25, 2026",
-        location: "Westminster Center",
-        image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Hackathon 24h",
-        category: "Tech",
-        date: "June 10, 2026",
-        location: "INHA University",
-        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        title: "Marketing Masterclass",
-        category: "Business",
-        date: "June 15, 2026",
-        location: "Online Zoom",
-        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
+    <section class="bg-white py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-extrabold text-dark-bg mb-12">Сделали более 3000 заказов за года</h2>
+            <p class="text-lg text-gray-600 mb-10">Вот лишь малая часть наших работ</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <img src="./src/img/img (9).png" alt="Работа" class="rounded-2xl w-full h-48 object-cover">
+                <img src="./src/img/img (10).png" alt="Работа" class="rounded-2xl w-full h-48 object-cover">
+                <img src="./src/img/img (11).png" alt="Работа" class="rounded-2xl w-full h-48 object-cover">
+                <img src="./src/img/img (12).png" alt="Работа" class="rounded-2xl w-full h-48 object-cover">
+                </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark-bg text-white py-24 bg-decorative text-center">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-3xl font-extrabold mb-10">Чтобы сделать заказ, оставьте нам телефон</h2>
+            <p class="text-xl text-gray-300 mb-10">Оставьте ваш номер, и мы вам перезвоним в течение 5 минут.</p>
+            
+            <form class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4">
+                <input type="text" placeholder="Имя" class="flex-grow px-8 py-4 rounded-full bg-white text-dark-bg focus:ring-2 focus:ring-primary">
+                <input type="tel" placeholder="Телефон" class="flex-grow px-8 py-4 rounded-full bg-white text-dark-bg focus:ring-2 focus:ring-primary">
+                <button type="submit" class="bg-primary text-dark-bg px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform">Перезвонить</button>
+            </form>
+            
+            <p class="text-sm text-gray-400 mt-12">© 2023 Кондитерская мастерская. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
