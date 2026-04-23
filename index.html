@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 transition-colors duration-300" id="body">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">EventHub</h1>
+      <div class="flex items-center gap-3">
+        <button id="darkBtn" class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition">
+          Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-20">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Find Your Next Event</h2>
+      <p class="text-lg md:text-xl mb-6">Workshops, hackathons, music nights and more — all in one place.</p>
+      <a href="#events" class="bg-white text-indigo-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition">
+        Explore Events
+      </a>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="max-w-7xl mx-auto px-6 py-10" id="events">
+    <div class="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search events..."
+        class="w-full md:w-1/2 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      />
+
+      <select id="categoryFilter" class="w-full md:w-64 px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="All">All Categories</option>
+        <option value="Tech">Tech</option>
+        <option value="Music">Music</option>
+        <option value="Business">Business</option>
+        <option value="Education">Education</option>
+      </select>
+    </div>
+
+    <!-- Event cards -->
+    <div id="eventList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- Joined message -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-5 py-3 rounded-lg shadow-lg hidden">
+    You joined the event!
+  </div>
+
+  <script>
+    const events = [
+      {
+        title: "Frontend Bootcamp",
+        category: "Tech",
+        date: "May 12, 2026",
+        location: "Tashkent IT Park",
+        image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Startup Networking Night",
+        category: "Business",
+        date: "May 18, 2026",
+        location: "Hilton Tashkent",
+        image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Live Music Festival",
+        category: "Music",
+        date: "June 01, 2026",
+        location: "Amirsoy Resort",
+        image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "English Speaking Club",
+        category: "Education",
+        date: "May 25, 2026",
+        location: "Westminster Center",
+        image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Hackathon 24h",
+        category: "Tech",
+        date: "June 10, 2026",
+        location: "INHA University",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Marketing Masterclass",
+        category: "Business",
+        date: "June 15, 2026",
+        location: "Online Zoom",
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
